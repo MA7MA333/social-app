@@ -24,7 +24,7 @@ export default function Navbar() {
         <div className="flex-1">
           <Link to={"/"} className="site-brand flex w-fit items-center">
             <img
-              src="/route-logo.png"
+              src={`${import.meta.env.BASE_URL}route-logo.png`}
               alt="Route"
               className="h-10 w-10 rounded-2xl object-cover"
             />

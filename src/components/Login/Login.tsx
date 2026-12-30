@@ -42,7 +42,7 @@ export default function Login() {
     <section className="auth-page px-4">
       <div className="auth-card mx-auto">
         <aside className="auth-brand" aria-hidden="true">
-          <img src="/route-logo.png" alt="" />
+          <img src={`${import.meta.env.BASE_URL}route-logo.png`} alt="" />
         </aside>
         <div className="auth-content">
           <div className="mx-auto max-w-xl">
