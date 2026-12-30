@@ -19,79 +19,82 @@ import Notifications from "./components/Notifications/Notifications";
 
 const query = new QueryClient();
 
-const router = createBrowserRouter([
-  {
-    path: "",
-    element: <Layout />,
-    children: [
-      {
-        index: true,
-        element: (
-          <ProtectedRoute>
-            <Home />
-          </ProtectedRoute>
-        ),
-      },
-      {
-        path: "profile",
-        element: (
-          <ProtectedRoute>
-            <Profile />
-          </ProtectedRoute>
-        ),
-      },
-      {
-        path: "profile/:id",
-        element: (
-          <ProtectedRoute>
-            <Profile />
-          </ProtectedRoute>
-        ),
-      },
-      {
-        path: "changePassword",
-        element: (
-          <ProtectedRoute>
-            <ChangePassword />
-          </ProtectedRoute>
-        ),
-      },
-      {
-        path: "notifications",
-        element: (
-          <ProtectedRoute>
-            <Notifications />
-          </ProtectedRoute>
-        ),
-      },
-      {
-        path: "postdetails/:id",
-        element: (
-          <ProtectedRoute>
-            <PostDetails />
-          </ProtectedRoute>
-        ),
-      },
-      {
-        path: "register",
-        element: (
-          <AuthRoute>
-            <Register />
-          </AuthRoute>
-        ),
-      },
-      {
-        path: "login",
-        element: (
-          <AuthRoute>
-            <Login />
-          </AuthRoute>
-        ),
-      },
-      { path: "*", element: <Notfound /> },
-    ],
-  },
-]);
+const router = createBrowserRouter(
+  [
+    {
+      path: "",
+      element: <Layout />,
+      children: [
+        {
+          index: true,
+          element: (
+            <ProtectedRoute>
+              <Home />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "profile",
+          element: (
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "profile/:id",
+          element: (
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "changePassword",
+          element: (
+            <ProtectedRoute>
+              <ChangePassword />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "notifications",
+          element: (
+            <ProtectedRoute>
+              <Notifications />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "postdetails/:id",
+          element: (
+            <ProtectedRoute>
+              <PostDetails />
+            </ProtectedRoute>
+          ),
+        },
+        {
+          path: "register",
+          element: (
+            <AuthRoute>
+              <Register />
+            </AuthRoute>
+          ),
+        },
+        {
+          path: "login",
+          element: (
+            <AuthRoute>
+              <Login />
+            </AuthRoute>
+          ),
+        },
+        { path: "*", element: <Notfound /> },
+      ],
+    },
+  ],
+  { basename: import.meta.env.BASE_URL },
+);
 
 function App() {
   const { online } = useNetworkState();
